@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lucky Lunch Picker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">Korean Lunch Ideas</p>
+        <h1>Lucky Lunch Picker</h1>
+        <p class="subtitle">Spin for a Korean lunch that fits your mood and budget.</p>
+      </header>
+
+      <section class="panel filters" aria-labelledby="filters-title">
+        <div class="panel-header">
+          <h2 id="filters-title">Filters</h2>
+          <p class="panel-note">Pick one or more moods, then set your max budget.</p>
+        </div>
+        <div class="filter-grid">
+          <div class="filter-block">
+            <h3>Mood</h3>
+            <div class="chip-row" id="mood-chips" role="group" aria-label="Select mood tags"></div>
+          </div>
+          <div class="filter-block">
+            <div class="slider-header">
+              <h3>Budget Max</h3>
+              <span class="budget-value" id="budget-value" aria-live="polite"></span>
+            </div>
+            <label class="sr-only" for="budget-range">Maximum budget in Korean won</label>
+            <input
+              type="range"
+              id="budget-range"
+              min="6000"
+              max="20000"
+              step="500"
+              value="12000"
+            />
+            <div class="slider-scale">
+              <span>₩6,000</span>
+              <span>₩20,000</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel spinner-panel" aria-labelledby="spinner-title">
+        <div class="panel-header">
+          <h2 id="spinner-title">Spinner</h2>
+          <p class="panel-note">Filtered picks appear on the wheel.</p>
+        </div>
+        <div class="spinner-wrap">
+          <div class="pointer" aria-hidden="true"></div>
+          <div class="wheel" id="wheel" aria-live="polite">
+            <div class="wheel-rotor" id="wheel-rotor"></div>
+          </div>
+        </div>
+        <div class="spinner-actions">
+          <button id="spin-button" class="primary">Spin the Wheel</button>
+          <button id="spin-again" class="ghost">Spin Again</button>
+        </div>
+        <p class="helper" id="filter-count"></p>
+      </section>
+
+      <section class="panel result" aria-labelledby="result-title">
+        <div class="panel-header">
+          <h2 id="result-title">Your Result</h2>
+          <p class="panel-note">A short description and estimated price.</p>
+        </div>
+        <article class="result-card" id="result-card">
+          <p class="result-empty">Spin the wheel to see your lunch pick.</p>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
